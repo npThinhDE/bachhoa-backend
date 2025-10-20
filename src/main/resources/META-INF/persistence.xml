@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd"
+             version="2.2">
+  <persistence-unit name="bachhoaPU">
+    <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+    <!-- Liệt kê entity đang có -->
+    <class>vn.bachhoa.model.User</class>
+    <class>vn.bachhoa.model.UserAddress</class>
+    <class>vn.bachhoa.model.AuditLog</class>
+    <class>vn.bachhoa.model.Category</class>
+    <class>vn.bachhoa.model.Supplier</class>
+    <class>vn.bachhoa.model.Product</class>
+    <class>vn.bachhoa.model.ProductImage</class>
+    <class>vn.bachhoa.model.ProductVariant</class>
+    <class>vn.bachhoa.model.Order</class>
+    <class>vn.bachhoa.model.OrderItem</class>
+    <class>vn.bachhoa.model.Cart</class>
+    <class>vn.bachhoa.model.CartItem</class>
+    <class>vn.bachhoa.model.Promotion</class>
+    <class>vn.bachhoa.model.Review</class>
+
+    <exclude-unlisted-classes>false</exclude-unlisted-classes>
+
+      <properties>
+          <!-- PostgreSQL JDBC -->
+          <property name="javax.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+
+          <!-- Render PostgreSQL connection URL -->
+          <property name="javax.persistence.jdbc.url"
+                    value="jdbc:postgresql://dpg-d3qhvvumcj7s73boielg-a.singapore-postgres.render.com:5432/bachhoa"/>
+
+          <!-- Username & Password của Render Database -->
+          <property name="javax.persistence.jdbc.user" value="bachhoa_user"/>
+          <property name="javax.persistence.jdbc.password" value="xPDbW5M3kk4VQeL7iQmtMdwFERdcgvVE"/>
+
+          <!-- Hibernate config -->
+          <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/>
+          <property name="hibernate.hbm2ddl.auto" value="update"/>
+          <property name="hibernate.show_sql" value="true"/>
+          <property name="hibernate.format_sql" value="true"/>
+      </properties>
+  </persistence-unit>
+</persistence>
